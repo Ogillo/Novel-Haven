@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHLON NOVEL HAVEN - Read Novels Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">MAHLON NOVEL HAVEN</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#novel-browser">Browse</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Search area will appear inside the Library section below -->
+        <section class="novel-selector">
+            <h2>Currently Reading</h2>
+            <select id="novel-list">
+                </select>
+        </section>
+
+        <!-- Trending will be rendered below -->
+
+        <section id="trending" class="trending">
+            <h2>Trending Novels</h2>
+            <div id="trending-grid" class="novel-grid trending-grid"></div>
+        </section>
+
+        <section id="novel-browser" class="novel-browser">
+            <h2>Novel Library</h2>
+            <div class="search-bar">
+                <input id="search-input" type="search" placeholder="Search novels (title, author)...">
+                <button id="search-btn">Search</button>
+            </div>
+            <p id="search-count" class="search-count hidden"></p>
+            <div id="novel-grid" class="novel-grid"></div>
+            <div class="search-controls">
+                <button id="load-more-btn" class="hidden">Load More</button>
+            </div>
+        </section>
+        
+        <hr class="separator">
+
+        <section class="reading-area hidden" id="reading-area">
+            <h1 id="novel-title">Welcome to Mahlon Novel Haven</h1>
+            <h2 id="chapter-title">Start Reading Now</h2>
+            
+            <div id="novel-content" class="novel-content">
+                <p>Select a novel from the library below to begin your reading journey.</p>
+            </div>
+            
+            <div class="reading-controls">
+                <button id="prev-chapter" disabled>Previous Chapter</button>
+                <span id="chapter-info">Chapter 1 of 1</span>
+                <button id="next-chapter" disabled>Next Chapter</button>
+            </div>
+        </section>
+        
+        <!-- Search Results Section -->
+        <!-- Search results are rendered in the Novel Library grid -->
+    </main>
+
+    <footer>
+        &copy; 2025 MAHLON NOVEL HAVEN. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+:root {
+    --primary-color: #007bff; /* A nice blue for links/accents */
+    --text-color: #333;
+    --background-color: #f4f4f9;
+    --paper-color: #ffffff; /* Reading area background */
+    --font-serif: 'Georgia', serif;
+    --font-sans: 'Arial', sans-serif;
+}
+
+/* Basic Reset and Global Styles */
+body {
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Main Layout --- */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Novel Selector */
+.novel-selector {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: var(--paper-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+#novel-list {
+    padding: 10px;
+    font-size: 1em;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* --- Reading Area --- */
+.reading-area {
+    background-color: var(--paper-color);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#novel-title {
+    color: #000;
+    margin-top: 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+#chapter-title {
+    color: var(--primary-color);
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.novel-content {
+    font-family: var(--font-serif);
+    font-size: 1.15em;
+    column-count: 1; 
+    text-align: justify;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.novel-content p {
+    margin-bottom: 1.5em;
+}
+
+/* Reading Controls */
+.reading-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.reading-controls button {
+    padding: 10px 20px;
+    font-size: 1em;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.reading-controls button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.reading-controls button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#chapter-info {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    background-color: #333;
+    color: white;
+}
+
+/* Responsive adjustment for large screens */
+@media (min-width: 1200px) {
+    .novel-content {
+        column-count: 2; /* Two columns for a book-like feel */
+        column-gap: 40px;
+    }
+}
+
+/* --- Novel Browser / Library Styles --- */
+.separator {
+    margin: 40px 0;
+    border: 0;
+    border-top: 1px solid #ddd;
+}
+
+.novel-browser {
+    margin-bottom: 40px;
+}
+
+.novel-browser h2 {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.novel-grid {
+    display: grid;
+    /* Create a responsive grid layout */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.novel-card {
+    background-color: var(--paper-color);
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.novel-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+.novel-card h3 {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    margin: 5px 0 10px 0;
+}
+
+.novel-card p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0;
+}
+
+.novel-card .cover-placeholder {
+    width: 100%;
+    height: 150px;
+    background-color: #f0f0f0;
+    border: 1px dashed #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: #999;
+    background-size: cover;
+    background-position: center;
+}
+
+.cover-placeholder.small {
+    height: 180px;
+}
+
+/* --- Utility Class --- */
+.hidden {
+    display: none !important;
+}
+
+/* --- Search and Trending Styles --- */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar input[type="search"] {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+.search-bar button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: #0056b3;
+}
+
+.trending-grid .novel-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+/* Simple reveal animation */
+.novel-card.animate-in {
+    animation: fadeInUp 0.35s ease both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.search-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#load-more-btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background-color: #eee;
+    color: var(--text-color);
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+#load-more-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.search-count {
+    font-size: 0.95em;
+    color: #444;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.trending {
+    margin-bottom: 30px;
+}
+
+.trending-grid .novel-card h3 { font-size: 1em; }
+.trending-grid .novel-card p { font-size: 0.85em; color: #666; }
+
+/* --- Search Section --- */
+.search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-controls input[type="search"] {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+.search-controls button#search-btn {
+    padding: 10px 16px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search-controls button#search-btn:hover { background-color: #0056b3; }
+
+.search-meta { display:flex; gap: 20px; align-items:center; justify-content:space-between; }
+
+.search-results { margin-top: 30px; }
+
+.search-controls-center { display:flex; justify-content:center; margin-top: 20px; }
+
+.load-more { padding: 10px 16px; border-radius: 8px; border: none; background: #fff; color: var(--primary-color); cursor:pointer; border:1px solid var(--primary-color); }
+
+.load-more:hover { background: var(--primary-color); color: #fff; }
+
+/* --- Hover Animation for cards --- */
+.novel-card { transform: translateY(0); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.novel-card:hover { transform: translateY(-6px) scale(1.01); }
+
+/* responsive tweaks */
+@media (max-width: 600px) {
+    .search-controls { flex-direction: column; }
+    .search-controls input[type="search"] { width: 100%; }
+}
